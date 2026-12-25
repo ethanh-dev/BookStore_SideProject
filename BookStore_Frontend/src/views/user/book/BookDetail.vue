@@ -38,7 +38,7 @@
                   </li>
                 </ul>
               </div>
-              <span class="product-detail__description-text product-detail-price">$100</span>
+              <span class="product-detail__description-text product-detail-price">${{ bookDetail.price }}</span>
             </div>
             <div class="product-detail__commerce">
               <div class="product-detail__commerce-wrapper">
