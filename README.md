@@ -2,7 +2,9 @@
 
 前後端分離的網路書店 Side Project。訪客可以瀏覽、搜尋書籍並加入購物車，會員可以管理個人資料，管理員則有獨立後台負責書籍上下架、用戶管理與銷售統計。
 
-**前端** Vue 2・Vuex・Vue Router・Element UI・ECharts・Swiper　｜　**後端** Java 17・Spring Boot 3・Spring Data JPA・JWT　｜　**資料庫** SQL Server
+**前端** Vue 2・Vuex・Vue Router・Element UI・ECharts・Swiper　
+**後端** Java 17・Spring Boot 3・Spring Data JPA・JWT　
+**資料庫** SQL Server
 
 ![首頁：輪播圖、熱門書籍與新上架書籍](docs/screenshots/home.png)
 
@@ -131,7 +133,7 @@ start_project.bat      一次啟動前後端
 - 路徑都在 `/api` 底下，回應格式統一為 `{code, data, message}`，`code` 與 HTTP status 一致。
 - 需要登入的 API 以 `token` 標頭帶 JWT；`/api/admin/**` 只有管理員（role = `ADMIN`）可以使用。
 
-## 開發中
+## 暫未完成的功能
 
 - 結帳頁已有收件資訊表單與訂單摘要，送出訂單尚未串接後端
 - 會員的購買紀錄頁
