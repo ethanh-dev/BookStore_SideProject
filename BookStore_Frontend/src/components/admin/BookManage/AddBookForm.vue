@@ -84,10 +84,12 @@
 import {relistBook, searchBookByISBN} from '@/api/admin';
 import axios from 'axios';
 
+// 選填，在 .env.local 設定；沒有金鑰時 axios 會略過 key 參數，仍可查詢但額度較低
+const GOOGLE_BOOKS_API_KEY = process.env.VUE_APP_GOOGLE_BOOKS_API_KEY || undefined;
+
 export default {
   data() {
     return {
-      apiKey: 'AIzaSyBLoMl7fxl27vNfb-8C-0LbC_WdXrSEVtg',    //googleBook api
       form: {},
       rules: {
         isbn: [
@@ -188,7 +190,8 @@ export default {
       if (!isExist) {
         axios({
           method: 'get',
-          url: `https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}&key=${this.apiKey}`
+          url: 'https://www.googleapis.com/books/v1/volumes',
+          params: {q: `isbn:${isbn}`, key: GOOGLE_BOOKS_API_KEY}
         }).then((resp) => {
           const {totalItems, items} = resp.data;
           if (totalItems !== 0) {
