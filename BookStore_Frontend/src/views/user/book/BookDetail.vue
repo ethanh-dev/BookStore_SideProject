@@ -69,7 +69,7 @@
         </div>
       </div>
 
-      <BookCarousel :books="carouselBooks">
+      <BookCarousel :books="carouselBooks" @showInfo="showInfo">
         <template #header>
           <header class="carousel-header--middle">
             <h2 class="carousel-header-text">其他推薦</h2>
@@ -177,22 +177,19 @@ export default {
       return books;
     },
     async addToCart(bookId) {
-      await this.addBookToCart(bookId);
-      this.$emit('showInfo');
+      const added = await this.addBookToCart(bookId);
+      if (!added) {
+        this.showErrorMessage();
+        return;
+      }
+      this.showInfo();
     },
     showInfo() {
-      if (this.closeTimer) {
-        clearTimeout(this.closeTimer);   //避免多個計時器同時運行造成顯示錯誤
-        this.closeTimer = null;
-      }
-      this.isAddToCartModalVisible = !this.isAddToCartModalVisible;
-
-      if (this.isAddToCartModalVisible) {
-        this.closeTimer = setTimeout(() => {
-          this.isAddToCartModalVisible = false;
-          this.closeTimer = null;
-        }, 1400);
-      }
+      clearTimeout(this.closeTimer); //避免多個計時器同時運行造成顯示錯誤
+      this.isAddToCartModalVisible = true;
+      this.closeTimer = setTimeout(() => {
+        this.isAddToCartModalVisible = false;
+      }, 1400);
     },
     toggleOverviewText() {
       this.isOverViewTextExpanded = !this.isOverViewTextExpanded;
